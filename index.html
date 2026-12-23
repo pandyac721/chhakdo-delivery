@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Chhakdo Delivery</title>
+<script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#2A1636;touch-action:none;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;-webkit-tap-highlight-color:transparent}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#2A1636}
+#bar{width:min(60vw,260px);height:18px;border-radius:9px;border:4px solid #FFC52E;overflow:hidden}
+#fill{height:100%;width:4%;background:#E8337B}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="load"><div id="bar"><div id="fill"></div></div></div>
+<script src="Build/035b14e611de1a2ee99cf106a8ae0911.loader.js"></script>
+<script>
+window.pokiLog = []; window.pokiReady = false;
+addEventListener('keydown', function (e) { if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) e.preventDefault(); });
+// Unity misses a click that starts and ends inside one frame (touchpad taps), so hold it for 60 ms
+var downAt = 0;
+addEventListener('mousedown', function () { downAt = performance.now(); }, true);
+addEventListener('mouseup', function (e) {
+  var wait = 60 - (performance.now() - downAt);
+  if (e.held || wait <= 0) return;
+  e.stopImmediatePropagation();
+  setTimeout(function () { var n = new MouseEvent('mouseup', e); n.held = true; e.target.dispatchEvent(n); }, wait);
+}, true);
+addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
+addEventListener('contextmenu', function (e) { e.preventDefault(); });
+// start the game even when the SDK is blocked or slow
+var sdk = window.PokiSDK ? window.PokiSDK.init().then(function () { window.pokiReady = true; }, function () { window.pokiReady = true; }) : Promise.resolve();
+var ready = Promise.race([sdk, new Promise(function (r) { setTimeout(r, 4000); })]);
+createUnityInstance(document.getElementById('c'), {
+  dataUrl: 'Build/01f206f818fe62d8a2760355fe41f33d.data',
+  frameworkUrl: 'Build/935bb4f4c8a50d739dae8993c78b864b.framework.js',
+  codeUrl: 'Build/a1ca6eac6b768ff855893ab28126e781.wasm',
+  companyName: "Chhakdo", productName: "Chhakdo Delivery", productVersion: "1.0",
+  devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+}, function (p) { document.getElementById('fill').style.width = (4 + p * 96) + '%'; })
+.then(function (u) { return ready.then(function () { document.getElementById('load').remove(); u.SendMessage('Game', 'OnPageReady'); }); })
+.catch(function (e) { console.error(e); });
+</script>
+</body>
+</html>
