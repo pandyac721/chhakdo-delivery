@@ -5,7 +5,8 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Chhakdo Delivery</title>
-<script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+<script>/* demo page: no ads here, breaks finish at once and rewards are given. The Poki build uses the real SDK. */
+window.PokiSDK = { init: function () { return Promise.resolve(); }, gameLoadingFinished: function () {}, gameplayStart: function () {}, gameplayStop: function () {}, commercialBreak: function () { return Promise.resolve(); }, rewardedBreak: function () { return Promise.resolve(true); } };</script>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#2A1636;touch-action:none;-webkit-user-select:none;user-select:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;-webkit-tap-highlight-color:transparent}
